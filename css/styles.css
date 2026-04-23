@@ -1,0 +1,210 @@
+/* Custom Styles for Professional CPU-I/O Simulator */
+
+/* Animations */
+@keyframes toast-in {
+    from {
+        transform: translateX(100%) scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes toast-out {
+    from {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%) scale(0.8);
+        opacity: 0;
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(6, 78, 59, 0.4); }
+    50% { box-shadow: 0 0 40px rgba(6, 78, 59, 0.8), 0 0 60px rgba(6, 78, 59, 0.4); }
+}
+
+.animate-toast {
+    animation: toast-in 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-toast.fade-out {
+    animation: toast-out 0.3s ease-out forwards;
+}
+
+.shake {
+    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.success-glow {
+    animation: pulse-glow 2s infinite;
+}
+
+.confetti-burst {
+    position: relative;
+}
+
+.confetti-burst::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 25px solid transparent;
+    border-right: 25px solid transparent;
+    border-bottom: 50px solid #10b981;
+    animation: confetti-fall 1s ease-out forwards;
+    z-index: 10;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateX(-50%) translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) translateY(100px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Theme Support */
+.light-theme {
+    --bg-primary: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    --bg-secondary: rgba(255, 255, 255, 0.9);
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --border-color: rgba(148, 163, 184, 0.3);
+}
+
+.light-theme body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.light-theme .bg-white\\/5 {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.light-theme .bg-white\\/10 {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.light-theme input,
+.light-theme select {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: var(--text-primary) !important;
+}
+
+.light-theme input::placeholder {
+    color: var(--text-secondary) !important;
+}
+
+.light-theme .border-white\\/30 {
+    border-color: var(--border-color) !important;
+}
+
+/* Process Card Styles */
+.process-card {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 197, 94, 0.1));
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.process-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.6);
+}
+
+.process-card.delete-hover .delete-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Gantt Chart Styles */
+.gantt-bar {
+    min-height: 40px;
+    min-width: 50px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    margin: 0 2px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.gantt-bar:hover {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+.gantt-idle { background: linear-gradient(135deg, #6b7280, #9ca3af); color: #374151; }
+.process-1 { background: linear-gradient(135deg, #ef4444, #f87171); }
+.process-2 { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+.process-3 { background: linear-gradient(135deg, #10b981, #34d399); }
+.process-4 { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+.process-5 { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+
+/* Button States */
+.btn-success {
+    background: linear-gradient(135deg, #10b981, #34d399) !important;
+}
+
+.btn-success:active {
+    transform: scale(0.98);
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    
+    .grid-cols-1.xl\\:grid-cols-5 {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Loading Animation */
+@keyframes spin-slow {
+    to { transform: rotate(360deg); }
+}
+
+.fa-spinner.fa-spin {
+    animation-duration: 2s !important;
+}
+
+/* Custom Scrollbar Enhancement */
+.hide-scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+}
+
+/* Glassmorphism Focus */
+.focus\\:ring-cyan-400\\/20:ring-4:ring-cyan-400\/20 {
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2);
+}
+
+/* Dark Mode Sun Icon */
+#themeToggle i.fa-sun {
+    color: #fbbf24;
+}

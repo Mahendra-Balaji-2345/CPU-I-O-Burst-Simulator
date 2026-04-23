@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU-I/O Burst Simulator - Professional Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@next/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="icon" href="https://api.iconify.design/mdi:cpu-64.svg?color=white" type="image/svg+xml">
+    <meta name="description" content="Professional CPU-I/O Burst Coordination Simulator">
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white min-h-screen font-sans">
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="fixed top-6 right-6 z-50 p-3 bg-white/10 backdrop-blur-xl rounded-2xl shadow-2xl hover:bg-white/20 transition-all duration-300 border border-white/20 hover:scale-105" title="Toggle Dark/Light">
+        <i class="fas fa-moon text-xl"></i>
+    </button>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-7xl">
+        <!-- Header -->
+        <div class="text-center mb-20" data-aos="fade-down">
+            <div class="inline-flex items-center gap-4 bg-white/5 backdrop-blur-2xl px-10 py-6 rounded-3xl shadow-2xl border border-white/10 mb-8 hover:scale-[1.02] transition-all duration-500">
+                <i class="fas fa-microchip text-4xl text-cyan-400 drop-shadow-lg"></i>
+                <div>
+                    <h1 class="text-4xl md:text-6xl font-black bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent drop-shadow-2xl leading-tight">
+                        CPU-I/O Burst Simulator
+                    </h1>
+                    <p class="text-lg md:text-xl mt-3 text-white/80 font-light max-w-2xl mx-auto">
+                        Professional scheduling visualization with CPU/I/O burst coordination
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 text-sm text-white/60">
+                <span><i class="fas fa-play mr-1"></i> Real-time simulation</span>
+                <span><i class="fas fa-chart-bar mr-1"></i> Multiple algorithms</span>
+                <span><i class="fas fa-mobile-alt mr-1"></i> Fully responsive</span>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-5 gap-6 lg:gap-8 h-[70vh] xl:h-[80vh]">
+            <!-- Left Panel: Input & Ready Queue -->
+            <div class="xl:col-span-2 space-y-6">
+                <!-- Process Input -->
+                <div class="bg-white/5 backdrop-blur-xl rounded-3xl p-8 border border-white/10 shadow-2xl hover:shadow-3xl transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <h2 class="text-2xl font-bold mb-8 flex items-center gap-3 text-cyan-400 border-b border-white/10 pb-4">
+                        <i class="fas fa-plus-circle"></i> Process Input
+                    </h2>
+                    
+                    <form id="processForm" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold mb-3 text-white/90 flex items-center gap-2">
+                                <i class="fas fa-fingerprint text-cyan-400"></i> Process ID
+                            </label>
+                            <input type="text" id="pid" placeholder="P1" maxlength="4" required 
+                                   class="w-full p-4 bg-white/10 border border-white/30 rounded-2xl focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/20 backdrop-blur-sm text-white placeholder-white/50 transition-all duration-300 text-lg font-mono">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-white/90 flex items-center gap-2">
+                                    <i class="fas fa-clock text-cyan-400"></i> Arrival Time
+                                </label>
+                                <input type="number" id="arrival" value="0" min="0" max="50" 
+                                       class="w-full p-4 bg-white/10 border border-white/30 rounded-2xl focus:border-cyan-400 transition-all duration-300">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-white/90 flex items-center gap-2">
+                                    <i class="fas fa-bolt text-orange-400"></i> CPU Burst 1
+                                </label>
+                                <input type="number" id="cpu1" value="4" min="1" max="20" 
+                                       class="w-full p-4 bg-white/10 border border-white/30 rounded-2xl focus:border-orange-400 transition-all duration-300">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-white/90 flex items-center gap-2">
+                                    <i class="fas fa-hdd text-yellow-400"></i> I/O Burst
+                                </label>
+                                <input type="number" id="io" value="3" min="1" max="15" 
+                                       class="w-full p-4 bg-white/10 border border-white/30 rounded-2xl focus:border-yellow-400 transition-all duration-300">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2 text-white/90 flex items-center gap-2">
+                                    <i class="fas fa-bolt text-green-400"></i> CPU Burst 2
+                                </label>
+                                <input type="number" id="cpu2" value="3" min="1" max="20" 
+                                       class="w-full p-4 bg-white/10 border border-white/30 rounded-2xl focus:border-green-400 transition-all duration-300">
+                            </div>
+                        </div>
+                        <button type="submit" id="addProcess" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold py-5 px-8 rounded-2xl text-xl shadow-2xl hover:shadow-3xl hover:scale-[1.02] transition-all duration-300 border-2 border-transparent hover:border-cyan-400 transform-gpu">
+                            <i class="fas fa-plus mr-2"></i> Add Process
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Added Processes List -->
+                <div id="processesList" class="bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl h-80 overflow-y-auto hide-scroll" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-xl font-bold mb-6 flex items-center gap-2 text-emerald-400 border-b border-white/10 pb-3">
+                        <i class="fas fa-list"></i> Ready Processes <span id="processCount" class="ml-auto bg-emerald-500/30 px-3 py-1 rounded-full text-sm">(0)</span>
+                    </h3>
+                    <div id="processItems" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- Center: Controls & Gantt -->
+            <div class="xl:col-span-2 space-y-6">
+                <!-- Controls -->
+                <div class="bg-white/5 backdrop-blur-xl rounded-3xl p-8 border border-white/10 shadow-2xl" data-aos="fade-up" data-aos-delay="150">
+                    <h2 class="text-2xl font-bold mb-8 flex items-center gap-3 text-purple-400">
+                        <i class="fas fa-cogs"></i> Simulation Controls
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <div>
+                            <label class="block text-sm font-semibold mb-3 text-white/90">Algorithm</label>
+                            <select id="algorithm" class="w-full p-4 bg-white/10 border border-white/30 rounded-2xl focus:border-purple-400 text-white">
+                                <option value="fcfs">FCFS</option>
+                                <option value="rr">Round Robin</option>
+                                <option value="sjf">SJF</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-3 text-white/90">Quantum</label>
+                            <input type="range" id="quantum" min="1" max="10" value="2" class="w-full h-3 bg-white/20 rounded-lg appearance-none cursor-pointer accent-purple-500">
+                            <span id="quantumValue" class="text-sm text-white/70 ml-2">2</span>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-3 text-white/90">Speed</label>
+                            <input type="range" id="speed" min="100" max="2000" value="500" class="w-full h-3 bg-white/20 rounded-lg appearance-none cursor-pointer accent-cyan-500">
+                            <span id="speedValue" class="text-sm text-white/70 ml-2">500ms</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <button id="startBtn" class="flex-1 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-4 px-8 rounded-2xl shadow-2xl hover:shadow-3xl hover:scale-[1.02] transition-all duration-300 min-w-[120px]">
+                            <i class="fas fa-play mr-2"></i> Start
+                        </button>
+                        <button id="pauseBtn" class="flex-1 bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-white font-bold py-4 px-8 rounded-2xl shadow-2xl hover:shadow-3xl hover:scale-[1.02] transition-all duration-300 min-w-[120px]">
+                            <i class="fas fa-pause mr-2"></i> Pause
+                        </button>
+                        <button id="resetBtn" class="flex-1 bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white font-bold py-4 px-8 rounded-2xl shadow-2xl hover:shadow-3xl hover:scale-[1.02] transition-all duration-300 min-w-[120px]">
+                            <i class="fas fa-redo mr-2"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gantt Chart -->
+                <div id="ganttContainer" class="bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl h-80 overflow-hidden hide-scroll" data-aos="fade-up" data-aos-delay="250">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold flex items-center gap-2 text-blue-400">
+                            <i class="fas fa-chart-gantt"></i> Gantt Chart
+                        </h2>
+                        <div class="text-sm text-white/60">Time: <span id="currentTime">0</span></div>
+                    </div>
+                    <div id="ganttChart" class="flex items-center h-64 overflow-x-auto hide-scroll bg-black/20 rounded-2xl p-4"></div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Queues & Metrics -->
+            <div class="space-y-6">
+                <!-- Queues -->
+                <div class="bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl h-1/2" data-aos="fade-left" data-aos-delay="300">
+                    <h3 class="text-lg font-bold mb-6 flex items-center gap-2 text-emerald-400 border-b border-white/10 pb-3">
+                        <i class="fas fa-list-ul"></i> Queues
+                    </h3>
+                    <div class="space-y-4">
+                        <div id="readyQueue" class="bg-emerald-500/10 p-4 rounded-xl border-l-4 border-emerald-400">
+                            <div class="flex items-center gap-2 text-emerald-300 font-semibold mb-2">
+                                <i class="fas fa-clock"></i> Ready Queue
+                            </div>
+                            <div class="text-sm text-white/70">Empty</div>
+                        </div>
+                        <div id="ioQueue" class="bg-yellow-500/10 p-4 rounded-xl border-l-4 border-yellow-400">
+                            <div class="flex items-center gap-2 text-yellow-300 font-semibold mb-2">
+                                <i class="fas fa-hdd"></i> I/O Queue  
+                            </div>
+                            <div class="text-sm text-white/70">Empty</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metrics -->
+                <div class="bg-white/5 backdrop-blur-xl rounded-3xl p-6 border border-white/10 shadow-2xl h-1/2" data-aos="fade-left" data-aos-delay="350">
+                    <h3 class="text-lg font-bold mb-6 flex items-center gap-2 text-purple-400 border-b border-white/10 pb-3">
+                        <i class="fas fa-chart-line"></i> Metrics
+                    </h3>
+                    <div id="metricsList" class="space-y-4 text-sm"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="fixed bottom-8 right-8 z-50 hidden bg-emerald-500/90 backdrop-blur-xl text-white px-8 py-4 rounded-2xl shadow-2xl border border-emerald-400/50 flex items-center gap-4 animate-toast">
+            <i class="fas fa-check-circle text-2xl"></i>
+            <div>
+                <div id="toastTitle" class="font-bold text-lg">Success!</div>
+                <div id="toastMessage" class="text-sm opacity-90"></div>
+            </div>
+            <button id="toastClose" class="ml-auto text-white/70 hover:text-white text-xl">&times;</button>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-40 hidden flex items-center justify-center">
+            <div class="bg-white/10 backdrop-blur-xl p-12 rounded-3xl border border-white/20 text-center shadow-2xl animate-pulse">
+                <i class="fas fa-spinner fa-spin text-5xl text-cyan-400 mb-6"></i>
+                <div class="text-2xl font-bold text-white mb-4">Initializing Simulator...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simplified main.js handles everything -->
+    <script src="./js/main.js"></script>
+
+    <script>
+        // Init AOS
+        AOS.init({ duration: 800, once: true });
+        
+        // Custom scrollbar
+        const style = document.createElement('style');
+        style.textContent = `
+            .hide-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+            .hide-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
+            .hide-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+            .hide-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.4); }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
