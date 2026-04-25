@@ -123,6 +123,7 @@ class Process {
                             <span>C2:${this.cpu2}</span>
                             <span class="text-purple-300">P:${this.priority}</span>
                         </div>
+                    </div>
                 </div>
                 <button class="delete-btn opacity-0 group-hover:opacity-100 transition-opacity bg-rose-500/80 hover:bg-rose-600 text-white p-2 rounded-lg">
                     <i class="fas fa-trash text-xs"></i>
@@ -653,6 +654,7 @@ function updateUI() {
                 <span class="text-white/80"><i class="fas fa-exchange-alt text-purple-400 mr-2"></i>Context Switches</span>
                 <span class="font-bold text-lg text-purple-400">${m.contextSwitches}</span>
             </div>
+        </div>
     `;
 
     if (!simulator.isRunning && simulator.completed.length > 0) {
