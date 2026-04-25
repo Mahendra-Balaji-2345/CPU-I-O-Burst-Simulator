@@ -1,6 +1,8 @@
-/* Custom Styles for Professional CPU-I/O Simulator */
+/* Custom Styles for CPU Scheduling Simulator */
+
 
 /* Animations */
+
 @keyframes toast-in {
     from {
         transform: translateX(100%) scale(0.8);
@@ -24,14 +26,37 @@
 }
 
 @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-4px); }
-    75% { transform: translateX(4px); }
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-4px);
+    }
+    75% {
+        transform: translateX(4px);
+    }
 }
 
 @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px rgba(6, 78, 59, 0.4); }
-    50% { box-shadow: 0 0 40px rgba(6, 78, 59, 0.8), 0 0 60px rgba(6, 78, 59, 0.4); }
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(6, 78, 59, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(6, 78, 59, 0.8), 0 0 60px rgba(6, 78, 59, 0.4);
+    }
+}
+
+@keyframes gantt-slide-in {
+    from {
+        transform: scaleX(0);
+        opacity: 0;
+    }
+    to {
+        transform: scaleX(1);
+        opacity: 1;
+    }
 }
 
 .animate-toast {
@@ -80,7 +105,9 @@
     }
 }
 
+
 /* Theme Support */
+
 .light-theme {
     --bg-primary: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
     --bg-secondary: rgba(255, 255, 255, 0.9);
@@ -95,11 +122,11 @@
     color: var(--text-primary);
 }
 
-.light-theme .bg-white\\/5 {
+.light-theme .bg-white\/5 {
     background: rgba(255, 255, 255, 0.7);
 }
 
-.light-theme .bg-white\\/10 {
+.light-theme .bg-white\/10 {
     background: rgba(255, 255, 255, 0.4);
 }
 
@@ -113,11 +140,13 @@
     color: var(--text-secondary) !important;
 }
 
-.light-theme .border-white\\/30 {
+.light-theme .border-white\/30 {
     border-color: var(--border-color) !important;
 }
 
+
 /* Process Card Styles */
+
 .process-card {
     background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 197, 94, 0.1));
     border: 1px solid rgba(16, 185, 129, 0.3);
@@ -136,35 +165,179 @@
     transform: translateY(0);
 }
 
+
 /* Gantt Chart Styles */
+
 .gantt-bar {
-    min-height: 40px;
-    min-width: 50px;
-    border-radius: 8px;
+    height: 56px;
+    min-width: 40px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
     font-size: 12px;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     margin: 0 2px;
     position: relative;
-    transition: all 0.3s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    padding: 6px 8px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    flex-shrink: 0;
+    transform-origin: left center;
+    overflow: hidden;
 }
 
 .gantt-bar:hover {
-    transform: scale(1.05);
-    z-index: 10;
+    transform: scaleY(1.15) scaleX(1.02);
+    z-index: 20;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
 }
 
-.gantt-idle { background: linear-gradient(135deg, #6b7280, #9ca3af); color: #374151; }
-.process-1 { background: linear-gradient(135deg, #ef4444, #f87171); }
-.process-2 { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-.process-3 { background: linear-gradient(135deg, #10b981, #34d399); }
-.process-4 { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
-.process-5 { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+.gantt-bar::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: rgba(15, 23, 42, 0.95);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 30;
+    letter-spacing: 0.3px;
+}
+
+.gantt-bar:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+.gantt-label {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.gantt-idle {
+    background: linear-gradient(135deg, #4b5563, #6b7280);
+    color: #d1d5db;
+    border-color: rgba(107, 114, 128, 0.5);
+}
+
+
+/* Gantt block entrance animation */
+
+.animate-gantt {
+    animation: gantt-slide-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transform-origin: left center;
+}
+
+
+/* Time Axis */
+
+#ganttTimeAxis {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.gantt-axis-segment {
+    position: relative;
+    height: 100%;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.gantt-axis-start,
+.gantt-axis-end {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.6);
+    font-family: monospace;
+}
+
+
+/* Legend Styles */
+
+#ganttLegend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.legend-item {
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+}
+
+.legend-item:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+
+/* Process Color Classes */
+
+.process-1 {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color: #fff;
+}
+
+.process-2 {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: #fff;
+}
+
+.process-3 {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #fff;
+}
+
+.process-4 {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    color: #fff;
+}
+
+.process-5 {
+    background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+    color: #fff;
+}
+
+.process-6 {
+    background: linear-gradient(135deg, #db2777, #ec4899);
+    color: #fff;
+}
+
+.process-7 {
+    background: linear-gradient(135deg, #0891b2, #06b6d4);
+    color: #fff;
+}
+
+.process-8 {
+    background: linear-gradient(135deg, #65a30d, #84cc16);
+    color: #fff;
+}
+
 
 /* Button States */
+
 .btn-success {
     background: linear-gradient(135deg, #10b981, #34d399) !important;
 }
@@ -173,38 +346,90 @@
     transform: scale(0.98);
 }
 
+
 /* Responsive Enhancements */
+
 @media (max-width: 768px) {
     .container {
         padding-left: 1rem !important;
         padding-right: 1rem !important;
     }
-    
-    .grid-cols-1.xl\\:grid-cols-5 {
+    .grid-cols-1.xl\:grid-cols-5 {
         grid-template-columns: 1fr !important;
+    }
+    .gantt-bar {
+        min-width: 30px;
+        font-size: 10px;
+        height: 44px;
+    }
+    .gantt-label {
+        font-size: 10px;
     }
 }
 
+
 /* Loading Animation */
+
 @keyframes spin-slow {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .fa-spinner.fa-spin {
     animation-duration: 2s !important;
 }
 
+
 /* Custom Scrollbar Enhancement */
+
 .hide-scroll::-webkit-scrollbar-thumb {
-    background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
 }
 
-/* Glassmorphism Focus */
-.focus\\:ring-cyan-400\\/20:ring-4:ring-cyan-400\/20 {
-    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2);
+
+/* Process Metrics Table */
+
+#processMetrics table {
+    border-collapse: collapse;
+    width: 100%;
 }
+
+#processMetrics th,
+#processMetrics td {
+    padding: 4px 6px;
+    text-align: center;
+}
+
+#processMetrics th {
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#processMetrics td {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+/* Light theme Gantt overrides */
+
+.light-theme .gantt-idle {
+    background: linear-gradient(135deg, #9ca3af, #d1d5db);
+    color: #4b5563;
+}
+
+.light-theme .gantt-axis-start,
+.light-theme .gantt-axis-end {
+    color: rgba(30, 41, 59, 0.7);
+}
+
 
 /* Dark Mode Sun Icon */
+
 #themeToggle i.fa-sun {
     color: #fbbf24;
 }

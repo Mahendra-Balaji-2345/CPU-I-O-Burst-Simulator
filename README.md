@@ -1,59 +1,62 @@
-# CPU-I/O Burst Professional Simulator 🎛️
+# CPU-I/O Burst Coordination Simulator 🎛️
 
 ## ✨ Features
 - **Professional UI** - Glassmorphism, animations, dark/light mode
-- **Clear Feedback** - Toast notifications, prominent process list with progress bars  
-- **Multiple Algorithms** - FCFS, Round Robin, SJF
-- **Real-time Visualization** - Gantt chart, queues, metrics dashboard
+- **CPU-I/O Burst Coordination** - Full CPU1 → I/O → CPU2 execution model
+- **Multiple Algorithms** - FCFS, SJF (Non-preemptive), Round Robin, Priority (Non-preemptive)
+- **Interactive Gantt Chart** - Proportional blocks with CPU1/CPU2 labels, time axis, hover tooltips, left-to-right animations
+- **Real-time Visualization** - Ready queue, I/O queue, metrics dashboard, process legend
 - **Responsive Design** - Works on desktop, tablet, mobile
-- **Modular Architecture** - ES6 modules, clean separation
 
 ## 🚀 Quick Start
 
 1. **Open the simulator:**
    ```bash
-   cd "cpu-io-simulator"
    npx live-server . --port=8080
    ```
-   Or open `index.html` directly in browser (http://localhost:8080)
+   Or open `index.html` directly in browser.
 
-2. **Add processes** - Fill form → click **Add Process** (clear visual feedback!)
-3. **Configure** - Choose algorithm, quantum, speed
+2. **Add processes** - Fill form → click **Add Process**
+3. **Configure** - Choose algorithm, quantum (for RR), speed
 4. **Run** - Click **Start** → watch real-time simulation
 
 ## 📱 Demo Commands
 
 ```bash
 # Serve with Live Server (recommended)
-npx live-server cpu-io-simulator --port=8080 --open=true
-
-# Direct browser open (Windows)
-start cpu-io-simulator/index.html
+npx live-server . --port=8080 --open=true
 
 # Load sample data in console
 # Open browser console → type: loadSample()
 ```
 
-## 🛠️ File Structure
+## 📊 Execution Model
+
+Each process follows: **CPU1 → I/O → CPU2 → DONE**
+
+- At arrival time → enters READY queue
+- After CPU1 → moves to I/O queue
+- After I/O → returns to READY queue for CPU2
+- Only one process runs on CPU at a time
+- Multiple processes can perform I/O simultaneously
+
+## 📊 Algorithms
+
+- **FCFS** - First Come First Serve
+- **SJF** - Shortest Job First (Non-preemptive), uses current CPU burst (CPU1 or CPU2)
+- **Round Robin** - Time quantum based preemption
+- **Priority** - Lower number = Higher priority (Non-preemptive)
+
+## 📁 File Structure
 ```
-cpu-io-simulator/
 ├── index.html      # Main page (Tailwind + AOS)
-├── css/styles.css  # Custom animations + themes
-├── js/
-│   ├── Process.js  # Process model + UI
-│   ├── Simulator.js # Core engine (fixed I/O + RR)
-│   ├── ui.js       # Toast, validation, charts
-│   └── main.js     # App bootstrap
+├── css/styles.css  # Custom animations + themes + Gantt styles
+├── js/main.js      # App bootstrap, Process, Simulator, UI
+├── README.md
+└── TODO.md
 ```
-
-## 🎯 Fixed Issues
-- ✅ **"Add process not visible"** → Toast + animated cards + scroll
-- ✅ **Simulation bugs** → Proper I/O cycles, RR quantum, arrivals
-- ✅ **Professional look** → Glassmorphism, gradients, responsive
-
-## 📊 Export Results
-Open browser console → `exportMetrics()` → Download CSV
 
 ---
 
 **Built by BLACKBOXAI** - Professional OS Simulator ✨
+
